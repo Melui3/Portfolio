@@ -12,7 +12,7 @@ Domaine : https://nathaniel-dev.fr/
 - Après exécution de React, deux blocs JSON-LD Person/WebSite/WebPage sont présents. Le bloc initial reste figé lors des navigations ; le second est mis à jour.
 - Le code client applique systématiquement `index, follow`, y compris à une URL inconnue, et lui attribue les métadonnées de l’accueil.
 - Les fichiers HTML initiaux contiennent un conteneur React vide. Le texte des pages nécessite donc le rendu JavaScript. Cela ne prouve pas une absence d’indexation ; un prérendu statique au build serait une amélioration possible sans backend d’hébergement.
-- La version en ligne présente encore Honey Group : les modifications locales de ce chantier ne sont pas publiées.
+- La version en ligne était décalée par rapport aux sources locales : les modifications de ce chantier n’étaient pas publiées lors du contrôle.
 
 ## Corrections locales effectuées
 

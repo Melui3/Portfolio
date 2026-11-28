@@ -33,6 +33,7 @@
 .project-filters button span { font-size: 11px; opacity: .7; }
 .project-filters button:hover { border-color: var(--gold); color: var(--cream); }
 .project-filters button[aria-pressed="true"] { background: #d0a05a; border-color: #d0a05a; color: #1c1510; }
+.project-filters button[aria-pressed="true"] span { opacity: 1; }
 .project-sections { display: grid; gap: 72px; }
 .project-category-heading { display: flex; gap: 22px; align-items: baseline; margin-bottom: 26px; }
 .project-category-heading > span { font-size: 16px; color: #c28d39; font-style: italic; }

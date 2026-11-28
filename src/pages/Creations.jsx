@@ -40,7 +40,7 @@ function CreationCard({ creation, onOpen }) {
                 </svg>
               </span>
               <span className="font-display text-xl text-cream bg-ink/80 px-3 py-1">{creation.title}</span>
-              <span className="font-body text-xs uppercase tracking-widest text-muted">Voir la vidéo</span>
+              <span className="bg-ink font-body text-xs uppercase tracking-widest text-muted">Voir la vidéo</span>
             </div>
           </button>
         ) : mediaSrc ? (
@@ -74,7 +74,7 @@ function CreationCard({ creation, onOpen }) {
 
       <div className="p-6">
         <h3 className="font-display text-xl text-cream mb-1">{creation.title}</h3>
-        <p className="font-body text-sm text-gold/70 italic mb-4">{creation.context}</p>
+        <p className="font-body text-sm text-gold italic mb-4">{creation.context}</p>
 
         <div className="separator mb-4">
           <span className="font-body text-xs text-muted tracking-widest uppercase">Réflexion</span>

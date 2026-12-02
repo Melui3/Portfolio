@@ -9,6 +9,7 @@ import '@fontsource/playfair-display/latin-700.css'
 import '@fontsource/playfair-display/latin-400-italic.css'
 import '@fontsource/playfair-display/latin-600-italic.css'
 import './styles/index.css'
+import './styles/rubriques.css'
 import App from './App.jsx'
 
 createRoot(document.getElementById('root')).render(

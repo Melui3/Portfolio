@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr" data-motion="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex,nofollow">
+  <title>NateOS — Portfolio · Maximum Attack</title>
+  <style>/* STYLES */</style>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="topbar">
+    <a class="brand" href="#accueil" aria-label="NateOS, accueil">
+      <img src="@@nateos.png@@" alt="" width="34" height="34">
+      <span>NATE<span class="brand-gold">OS</span><small>PORTFOLIO</small></span>
+    </a>
+    <nav class="top-actions" aria-label="Accès rapides">
+      <a class="quick-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+      <button id="open-menu" class="menu-button" type="button" aria-haspopup="dialog"><span aria-hidden="true">☰</span> Menu</button>
+    </nav>
+  </header>
+  <main id="contenu" tabindex="-1"></main>
+  <footer class="foot">
+    <div class="foot-grid">
+      <div><p class="foot-brand">NATEOS</p><p>Creative Development</p><p>Des idées aux expériences numériques.</p></div>
+      <nav aria-label="Navigation de pied de page">
+        <a href="#accueil">Accueil</a><a href="#a-propos">À propos</a><a href="#competences">Compétences</a>
+        <a href="https://nathaniel-dev.fr/creations/">Créations</a><a href="https://nathaniel-dev.fr/services/">Prestations &amp; tarifs</a>
+      </nav>
+      <div class="foot-links">
+        <a href="mailto:3d.nathaniel1@gmail.com">3d.nathaniel1@gmail.com</a>
+        <a href="https://github.com/Melui3">GitHub</a>
+        <a href="#contact">Parlons de votre projet</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 NateOS — Tous droits réservés</p>
+      <nav aria-label="Informations légales">
+        <a href="https://nathaniel-dev.fr/mentions-legales/">Mentions légales</a>
+        <a href="https://nathaniel-dev.fr/politique-confidentialite/">Confidentialité</a>
+        <a href="https://nathaniel-dev.fr/conditions-prestation/">Conditions de prestation</a>
+        <a href="https://nathaniel-dev.fr/cookies/">Préférences de cookies</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog id="menu" aria-labelledby="menu-title">
+    <div class="menu-inner">
+      <div class="dialog-top"><h2 id="menu-title">Menu principal</h2><button type="button" data-close aria-label="Fermer le menu">×</button></div>
+<nav id="menu-links" aria-label="Menu principal"></nav>
+      <label class="motion-control"><input type="checkbox" id="reduce-motion"> Réduire les animations</label>
+    </div>
+  </dialog>
+  <dialog id="gallery" aria-labelledby="gallery-heading">
+    <section class="gallery-inner">
+      <div class="dialog-top">
+        <h2 id="gallery-heading">Capture</h2>
+        <button type="button" data-close aria-label="Fermer la capture">×</button>
+      </div>
+      <div id="gallery-viewport" tabindex="0" role="region" aria-label="Aperçu de la capture"><img id="gallery-img" alt=""></div>
+      <div class="gallery-controls">
+        <button type="button" id="previous-image" aria-label="Capture précédente">←</button>
+        <span id="gallery-count" aria-live="polite"></span>
+        <button type="button" id="next-image" aria-label="Capture suivante">→</button><button type="button" id="gallery-zoom" aria-pressed="false">Taille réelle</button>
+      </div>
+    </section>
+  </dialog>
+  <script>/* SCRIPT */</script>
+</body>
+</html>

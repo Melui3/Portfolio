@@ -1,6 +1,8 @@
+import { chapters } from './portfolioRoutes.js'
+
 export const SITE_BASE_URL = 'https://nathaniel-dev.fr'
 export const SITE_NAME = 'Nathaniel Dujardin'
-export const SITE_EMAIL = 'nathaniel@nathaniel-dev.fr'
+export const SITE_EMAIL = '3d.nathaniel1@gmail.com'
 export const SITE_IMAGE_URL = `${SITE_BASE_URL}/logo-nateos-full.png`
 
 export const SEO_ROUTES = [
@@ -15,7 +17,7 @@ export const SEO_ROUTES = [
     path: '/projets',
     title: 'Projets web - Nathaniel Dujardin',
     description:
-      'Explorez mes applications, jeux, outils et concepts : sept univers singuliers, du design éditorial à la 3D, à visiter et à essayer.',
+      'Explorez mes applications, jeux, outils et concepts : cinq univers détaillés, du design éditorial à la 3D.',
     priority: '0.9',
   },
   {
@@ -43,7 +45,7 @@ export const SEO_ROUTES = [
     path: '/contact',
     title: 'Contact - Nathaniel Dujardin',
     description:
-      'Demandez un devis gratuit pour votre site vitrine, landing page ou projet web. Réponse sous 48h avec une première lecture claire du besoin.',
+      'Demandez un devis gratuit pour votre site vitrine, landing page ou projet web. Présentez votre besoin pour un premier échange sans engagement.',
     priority: '0.8',
   },
   {
@@ -76,6 +78,16 @@ export const SEO_ROUTES = [
   },
 ]
 
+SEO_ROUTES.push(
+  {path:'/competences', title:'Compétences — NateOS', description:'Technologies, savoir-faire et projets de Nathaniel Dujardin.', priority:'0.7'},
+  ...chapters.flatMap(project => project.tabs.map(tab => ({
+    path: `/projets/${project.id}/${tab.id}`,
+    title: `${project.title} — ${tab.label} | NateOS`,
+    description: tab.intro || project.description,
+    priority: '0.6',
+  })))
+)
+
 const routeByPath = Object.fromEntries(SEO_ROUTES.map((route) => [route.path, route]))
 
 export const NOT_FOUND_SEO = {
@@ -99,7 +111,8 @@ export function canonicalUrl(pathname = '/') {
 
 export function getSeoForPath(pathname) {
   const path = normalizePath(pathname)
-  return routeByPath[path] || NOT_FOUND_SEO
+  const chapter = chapters.find(project => path === `/projets/${project.id}`)
+  return routeByPath[path] || (chapter && routeByPath[`${path}/${chapter.tabs[0].id}`]) || NOT_FOUND_SEO
 }
 
 export function personStructuredData() {

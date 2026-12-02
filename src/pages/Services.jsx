@@ -10,7 +10,6 @@ import {
   quoteDetails,
   serviceBoundaries,
   services,
-  workflowSteps,
 } from '../data/services'
 
 function OfferCard({ service, index }) {
@@ -26,13 +25,15 @@ function OfferCard({ service, index }) {
 
       <div className="mb-5 flex flex-wrap gap-2">
         <span className="border border-dust px-2 py-0.5 font-body text-xs text-muted">
-          Budget habituel: {service.range}
+          Budget indicatif {service.range}
         </span>
         <span className="border border-dust px-2 py-0.5 font-body text-xs text-muted">
-          Délai moyen: {service.delay}
+          Délai indicatif {service.delay}
         </span>
       </div>
 
+      <details className="offer-details">
+        <summary>Voir le détail de l’offre</summary>
       <p className="font-body text-xs text-gold tracking-widest uppercase mb-3">Idéal pour</p>
       <p className="font-body text-sm text-muted leading-relaxed mb-5">{service.bestFor}</p>
 
@@ -63,6 +64,7 @@ function OfferCard({ service, index }) {
           </span>
         ))}
       </div>
+      </details>
       <div className="service-contact">
         <Link to={contactUrlForService(service)} className="journey-button journey-button-outline">
           {service.contactLabel}<ArrowUpRight size={17} aria-hidden="true" />
@@ -106,11 +108,11 @@ export default function Services() {
   return (
     <div className="max-w-6xl mx-auto px-6 py-16">
       <section className="mb-16 scroll-reveal">
-        <p className="font-body text-gold tracking-[0.3em] uppercase text-xs mb-4">Services & tarifs</p>
+        <p className="font-body text-gold tracking-[0.3em] uppercase text-xs mb-4">Prestations & tarifs</p>
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_20rem] md:items-end">
           <div>
             <h1 className="font-display text-5xl text-cream mb-5">
-              Des sites web pensés pour être compris, crédibles et utiles.
+              Votre projet, de A à Z.
             </h1>
             <p className="font-body text-muted max-w-2xl">
               Les tarifs ci-dessous donnent un cadre avant de discuter. Le devis final dépend du nombre de pages,
@@ -204,21 +206,6 @@ export default function Services() {
               Lire les conditions de prestation
             </Link>
           </div>
-        </div>
-      </section>
-
-      <section className="mb-16">
-        <div className="separator">
-          <span className="font-body text-xs text-muted tracking-widest uppercase">Méthode</span>
-        </div>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-4">
-          {workflowSteps.map((step) => (
-            <div key={step.num} className="motion-card scroll-reveal relative border-l border-gold-dim/30 pl-4">
-              <span className="absolute -left-1 -top-2 select-none font-display text-5xl text-gold/10">{step.num}</span>
-              <h2 className="font-display text-lg text-cream mb-2 mt-4">{step.title}</h2>
-              <p className="font-body text-sm text-muted leading-relaxed">{step.desc}</p>
-            </div>
-          ))}
         </div>
       </section>
 

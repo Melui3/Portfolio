@@ -157,6 +157,7 @@ export const serviceBoundaries = [
   {
     title: 'Ce que je ne fais pas',
     items: [
+      'Boutiques e-commerce et fonctionnalités de vente en ligne',
       'WordPress, Wix ou templates prêts à remplir',
       'Illustration ou dessin sur mesure',
       'Logo complexe dessiné de zéro',

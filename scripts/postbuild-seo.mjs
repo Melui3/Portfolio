@@ -1,5 +1,5 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { dirname, join } from 'node:path'
+import { copyFile, mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
+import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
   canonicalUrl,
@@ -11,7 +11,7 @@ import {
 } from '../src/seo.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
-const distDir = join(__dirname, '..', 'dist')
+const distDir = process.argv[2] ? resolve(process.argv[2]) : join(__dirname, '..', 'dist')
 const marker = '<!-- SEO_META -->'
 
 function escapeAttribute(value) {
@@ -95,6 +95,13 @@ function renderSitemap() {
 ${urls}
 </urlset>
 `
+}
+
+const fontSources = join(__dirname, '..', 'maximum-attack', 'assets')
+const fontLicenses = join(distDir, 'font-licenses')
+await mkdir(fontLicenses, { recursive: true })
+for (const name of await readdir(fontSources)) {
+  if (name.endsWith('.txt')) await copyFile(join(fontSources, name), join(fontLicenses, name))
 }
 
 const template = await readFile(join(distDir, 'index.html'), 'utf8')

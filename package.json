@@ -9,7 +9,9 @@
     "build": "vite build && node scripts/postbuild-seo.mjs",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist",
+    "recette:build": "vite build --mode recette --outDir .portfolio-preview",
+    "recette:serve": "node scripts/lancer-portfolio.mjs"
   },
   "dependencies": {
     "@fontsource/eb-garamond": "^5.3.0",

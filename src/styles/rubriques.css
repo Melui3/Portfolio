@@ -1,0 +1,16 @@
+.maximum-attack-shell { display:flex; flex-direction:column; min-height:100svh; width:100%; line-height:1.55 }
+.maximum-attack-shell [data-rubrics] .scroll-reveal { opacity:1; transform:none }
+.maximum-attack-shell [data-rubrics] > :is(div,article) { animation:arrive 300ms ease both }
+.maximum-attack-shell .primary:hover { color:#22180e }
+.rubric-method { display:flex; flex-wrap:wrap; gap:.4rem; margin:.8rem 0 }
+.rubric-method button[aria-pressed=true] { background:#e2b86e; color:#22180e }
+.rubric-cards { padding:0; list-style:none }
+.rubric-cards li[data-current=true] { border-color:#e2b86e; box-shadow:inset 3px 0 #e2b86e }
+.offer-details > summary { cursor:pointer; padding:.7rem 0; color:var(--gold) }
+.rubric-closing { border-top:1px solid var(--line); margin-top:2rem; padding-top:1rem }
+.rubric-closing h2 { font-size:clamp(1.6rem,3vw,2.4rem); margin-bottom:.45rem }
+.review-contact { padding:.85rem 1rem; border:1px solid var(--gold-dim); margin-bottom:1rem }
+.review-contact select { margin:.3rem 0 .3rem .6rem; padding:.35rem; background:var(--ink); color:var(--cream); border:1px solid var(--gold-dim) }
+@media (max-width:375px) {
+  .maximum-attack-shell [data-rubrics] h1 { font-size:clamp(2rem,10vw,3rem) }
+}

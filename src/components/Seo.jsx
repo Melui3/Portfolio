@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
+import { localReview } from '../localReview'
 import {
   canonicalUrl,
   getSeoForPath,
@@ -58,7 +59,7 @@ export default function Seo() {
     document.title = route.title
 
     upsertMeta('name', 'description', route.description)
-    upsertMeta('name', 'robots', route.robots || 'index, follow')
+    upsertMeta('name', 'robots', localReview ? 'noindex, nofollow' : route.robots || 'index, follow')
     upsertMeta('property', 'og:type', 'website')
     upsertMeta('property', 'og:locale', 'fr_FR')
     upsertMeta('property', 'og:site_name', SITE_NAME)

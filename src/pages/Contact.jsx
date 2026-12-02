@@ -6,6 +6,8 @@ import { services } from '../data/services'
 import { submitContact } from '../contactSubmission'
 import { trackContactEvent } from '../analyticsEvents'
 import '../styles/clientJourney.css'
+import { contactCopy } from '../data/validatedRubrics'
+import { localReview, simulateContact } from '../localReview'
 
 const budgets = ['Moins de 500 €', '500 à 1 000 €', '1 000 à 2 000 €', '2 000 à 3 000 €', 'Plus de 3 000 €']
 
@@ -13,6 +15,7 @@ export default function Contact() {
   const [params] = useSearchParams()
   const requestedService = services.find((service) => service.id === params.get('service'))?.id || ''
   const [serviceId, setServiceId] = useState(requestedService)
+  const [simulation, setSimulation] = useState('success')
   const [status, setStatus] = useState('idle')
   const [detailsOpen, setDetailsOpen] = useState(false)
   const formRef = useRef(null)
@@ -50,14 +53,14 @@ export default function Contact() {
         name: data.name.trim(),
         email: data.email.trim(),
         message: data.message.trim(),
-        project_type: selectedService?.title || 'À définir ensemble',
+        project_type: selectedService?.title || (serviceId === 'other' ? 'Autre' : 'À définir ensemble'),
         _subject: 'Nouvelle demande depuis Nate Os',
         _template: 'table',
         _captcha: 'false',
-      }, { signal: controller.signal })
+      }, { signal: controller.signal, fetcher: localReview ? simulateContact(simulation) : fetch })
       if (requestRef.current !== controller) return
       setStatus('success')
-      trackContactEvent('generate_lead')
+      if (!localReview) trackContactEvent('generate_lead')
     } catch {
       if (requestRef.current === controller) setStatus('error')
     } finally {
@@ -77,15 +80,19 @@ export default function Contact() {
   return (
     <div className="contact-page">
       <header className="contact-heading">
-        <p className="journey-eyebrow">Parlons de votre projet</p>
-        <h1>Et si on en discutait ?</h1>
-        <p>Quelques mots sur votre activité et votre idée suffisent. Je vous réponds sous 48 h, sans engagement.</p>
+        <p className="journey-eyebrow">{contactCopy.eyebrow}</p>
+        <h1>{contactCopy.title}</h1>
+        <p>{contactCopy.intro}</p>
         <a className="contact-direct" href={`mailto:${SITE_EMAIL}`}><Mail size={18} aria-hidden="true" />{SITE_EMAIL}<ArrowUpRight size={16} aria-hidden="true" /></a>
       </header>
 
       <div className="contact-layout">
         <div>
-          <form ref={formRef} onSubmit={onSubmit} action={`https://formsubmit.co/${SITE_EMAIL}`} method="POST" data-clarity-mask="true" aria-label="Votre demande" aria-busy={status === 'pending'} onInput={(event) => event.target.setCustomValidity?.('')}>
+          <form ref={formRef} onSubmit={onSubmit} action={localReview ? undefined : `https://formsubmit.co/${SITE_EMAIL}`} method="POST" data-clarity-mask="true" aria-label="Votre demande" aria-busy={status === 'pending'} onInput={(event) => event.target.setCustomValidity?.('')}>
+            {localReview && <div className="review-contact">
+              <p>Recette locale. Le formulaire simule l’envoi et tes données restent sur ce PC.</p>
+              <label>Résultat simulé <select value={simulation} disabled={status === 'pending'} onChange={event => setSimulation(event.target.value)}><option value="success">Succès</option><option value="error">Erreur</option></select></label>
+            </div>}
             <input type="text" name="_honey" tabIndex="-1" autoComplete="off" className="hidden" aria-hidden="true" />
             <fieldset disabled={locked} className="contact-fields">
               <legend className="sr-only">Votre message</legend>
@@ -99,25 +106,23 @@ export default function Contact() {
                 <summary>Quelques précisions <span>facultatif</span><ChevronDown size={18} aria-hidden="true" /></summary>
                 <div className="contact-optional-fields">
                   <div className="contact-pair">
-                    <label htmlFor="projectType">Type de projet<select id="projectType" name="service" value={serviceId} onChange={(event) => setServiceId(event.target.value)}><option value="">À définir ensemble</option>{services.map((service) => <option key={service.id} value={service.id}>{service.title}</option>)}</select></label>
+                    <label htmlFor="projectType">Type de projet<select id="projectType" name="service" value={serviceId} onChange={(event) => setServiceId(event.target.value)}><option value="">À définir ensemble</option><option value="other">Autre</option>{services.map((service) => <option key={service.id} value={service.id}>{service.title}</option>)}</select></label>
                     <label htmlFor="budget">Budget envisagé<select id="budget" name="budget" defaultValue=""><option value="">À définir ensemble</option>{budgets.map((budget) => <option key={budget} value={budget}>{budget}</option>)}</select></label>
                   </div>
                   <label htmlFor="currentWebsite">Site actuel ou inspiration<input id="currentWebsite" name="current_website_or_reference" maxLength={1000} placeholder="Un site, votre compte Instagram…" /></label>
                 </div>
               </details>
             </fieldset>
-            {status === 'success' && <div ref={statusRef} role="status" tabIndex={-1} className="contact-status"><h2>Merci pour votre message.</h2><p>Votre demande a été acceptée par le service d’envoi. Je vous réponds sous 48 h.</p><button type="button" onClick={resetForm} className="journey-link">Écrire un nouveau message <ArrowUpRight size={16} aria-hidden="true" /></button></div>}
-            {status === 'error' && <div ref={statusRef} role="alert" tabIndex={-1} className="contact-status contact-error"><h2>L’envoi n’a pas pu être confirmé.</h2><p>Votre texte est conservé. Vous pouvez réessayer ou m’écrire à <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>.</p></div>}
+            {status === 'success' && <div ref={statusRef} role="status" tabIndex={-1} className="contact-status"><h2>Merci pour votre message.</h2><p>{localReview ? 'Envoi simulé avec succès.' : 'Votre demande a été acceptée par le service d’envoi.'}</p><button type="button" onClick={resetForm} className="journey-link">Écrire un nouveau message <ArrowUpRight size={16} aria-hidden="true" /></button></div>}
+            {status === 'error' && <div ref={statusRef} role="alert" tabIndex={-1} className="contact-status contact-error"><h2>{localReview ? 'Échec simulé de l’envoi.' : 'L’envoi n’a pas pu être confirmé.'}</h2><p>Votre texte est conservé. Vous pouvez réessayer ou m’écrire à <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>.</p></div>}
             {status !== 'success' && <button type="submit" disabled={status === 'pending'} className="journey-button contact-submit"><Send size={17} aria-hidden="true" />{status === 'pending' ? 'Envoi en cours…' : status === 'error' ? 'Réessayer l’envoi' : 'Envoyer mon message'}</button>}
             <p className="contact-privacy">* Champs obligatoires. Vos informations servent à répondre à votre demande. <Link to="/politique-confidentialite">Confidentialité</Link></p>
           </form>
         </div>
 
         <aside className="contact-aside" aria-label="Votre interlocuteur">
-          <p className="journey-eyebrow">Un échange direct</p>
-          <h2>Moi, c’est Nathaniel.</h2>
-          <p>Vous me parlez de votre métier, de vos clients et de vos idées. Je vous aide à définir ce qui sera vraiment utile pour votre site.</p>
-          <ol><li><strong>Je vous réponds sous 48 h.</strong><span>On précise ensemble le besoin et les prochaines étapes.</span></li><li><strong>Vous recevez un devis clair.</strong><span>Pages, fonctionnalités, budget et délai, avant de vous engager.</span></li></ol>
+          <h2>Et ensuite ?</h2>
+          <p>{contactCopy.next}</p>
           <Link className="journey-link" to="/apropos">Faire connaissance <ArrowUpRight size={16} aria-hidden="true" /></Link>
         </aside>
       </div>

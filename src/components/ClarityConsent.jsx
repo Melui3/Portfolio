@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
+import { localReview } from '../localReview'
 import {
   ANALYTICS_CONSENT_STORAGE_KEY,
   SHOW_ANALYTICS_CONSENT_EVENT,
@@ -91,20 +92,20 @@ export default function ClarityConsent() {
   }, [])
 
   useEffect(() => {
-    if (choice !== 'accepted') return
+    if (localReview || choice !== 'accepted') return
 
     injectClarity(CLARITY_PROJECT_ID)
     injectGoogleAnalytics(GA_MEASUREMENT_ID)
   }, [choice])
 
   useEffect(() => {
-    if (choice !== 'accepted') return
+    if (localReview || choice !== 'accepted') return
 
     injectGoogleAnalytics(GA_MEASUREMENT_ID)
     trackGooglePageView(GA_MEASUREMENT_ID)
   }, [choice, location.pathname, location.search, location.hash])
 
-  if (!HAS_ANALYTICS_TOOL || choice !== 'pending') return null
+  if ((!HAS_ANALYTICS_TOOL && !localReview) || choice !== 'pending') return null
 
   const saveChoice = (value) => {
     const analyticsLoaded = Boolean(

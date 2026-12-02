@@ -388,8 +388,10 @@ function mountPortfolio(root, adapter) {
     if (document.activeElement === document.body) menuButton.focus();
   });
   listen(gallery, 'close', () => {
-    if (returnFocus?.isConnected) returnFocus.focus();
+    const trigger = returnFocus;
     returnFocus = null;
+    const active = document.activeElement;
+    if (trigger?.isConnected && (active === document.body || gallery.contains(active))) trigger.focus();
   });
   listen(root.querySelector('#previous-image'), 'click', () => setScene(activeScene - 1));
   listen(root.querySelector('#next-image'), 'click', () => setScene(activeScene + 1));

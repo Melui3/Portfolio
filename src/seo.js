@@ -22,9 +22,9 @@ export const SEO_ROUTES = [
   },
   {
     path: '/services',
-    title: 'Services et tarifs web - Nathaniel Dujardin',
+    title: 'Création de site vitrine freelance | Nathaniel Dujardin',
     description:
-      'Services de création de site web freelance: landing page, site vitrine, espace membre, fonctionnalités avancées et direction visuelle web.',
+      'Création de sites vitrines sur mesure dès 700 € et de landing pages dès 400 €. Pour indépendants, artisans et petites entreprises. Demandez votre devis.',
     priority: '0.9',
   },
   {

@@ -118,6 +118,10 @@ export default function Services() {
               Les tarifs ci-dessous donnent un cadre avant de discuter. Le devis final dépend du nombre de pages,
               du contenu disponible, des fonctionnalités et du niveau d’accompagnement attendu.
             </p>
+            <p className="font-body text-muted max-w-2xl mt-3">
+              Je conçois et développe des sites vitrines sur mesure pour les indépendants, artisans et petites entreprises,
+              de la conception visuelle à la mise en ligne.
+            </p>
           </div>
           <div className="border border-gold-dim/25 bg-leather/25 p-5">
             <p className="font-display text-2xl text-cream mb-2">Pas besoin d’un cahier des charges parfait.</p>

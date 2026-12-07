@@ -37,7 +37,7 @@ test('every offer has a unique, valid contact link', () => {
   assert.equal(new Set(services.map((service) => service.id)).size, services.length)
   for (const service of services) {
     const url = new URL(contactUrlForService(service), 'https://example.com')
-    assert.equal(url.pathname, '/contact')
+    assert.equal(url.pathname, '/contact/')
     assert.equal(url.searchParams.get('service'), service.id)
     assert.ok(service.contactLabel)
   }

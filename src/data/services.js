@@ -121,7 +121,7 @@ export const services = [
   },
 ]
 
-export const contactUrlForService = (service) => `/contact?service=${encodeURIComponent(service.id)}`
+export const contactUrlForService = (service) => `/contact/?service=${encodeURIComponent(service.id)}`
 
 export const aftercarePoints = [
   {

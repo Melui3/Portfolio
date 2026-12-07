@@ -129,7 +129,7 @@ export default function Services() {
               Expliquez-moi votre activité, ce que vous voulez obtenir et ce qui vous bloque. Je vous aide à cadrer.
             </p>
             <Link
-              to="/contact"
+              to="/contact/"
               className="inline-flex items-center justify-center rounded-[15px] border border-gold bg-gold px-5 py-2.5 font-body text-sm text-ink hover:bg-cream transition-all duration-200"
             >
               Demander un devis gratuit
@@ -245,7 +245,7 @@ export default function Services() {
           Décrivez-moi votre activité et votre objectif. Je vous réponds avec une première lecture claire, sans engagement.
         </p>
         <Link
-          to="/contact"
+          to="/contact/"
           className="inline-flex items-center justify-center rounded-[15px] bg-gold px-8 py-3 font-body text-ink hover:bg-cream transition-colors duration-200"
         >
           Parler de mon site
